@@ -2,7 +2,8 @@
 
 ODE vs SDE diffusion sampling on any picture, with the exact score.
 
-**Live:** https://jongbinlim.github.io/pixel-dust/
+- **Live:** https://jongbinlim.github.io/pixel-dust/
+- **Code:** https://github.com/JongbinLim/pixel-dust
 
 ## Idea
 
@@ -23,6 +24,11 @@ The ODE is an invertible map, so it preserves the divergence of a wrong start. T
 
 - Pick an emoji, type text, or upload an image.
 - Play, change steps, shift or spread the starting noise.
+
+## Implementation
+
+- No neural network: $\hat x_0$ is computed on a 384² grid by splatting the image and blurring it (three box passes).
+- Plain JavaScript in a Web Worker, 60,000 particles per panel, under a second per run.
 
 ## Result
 
